@@ -1,0 +1,21 @@
+seed: 42
+
+data:
+  path: data/raw/10-HR-Employee-Attrition.csv
+  test_size: 0.2
+
+model:
+  type: logistic   # logistic | random_forest | svm | xgboost
+  class_weight: balanced
+  n_estimators: 200
+  max_iter: 1000
+
+cross_validation:
+  folds: 10
+
+imbalance:
+  method: class_weight   # class_weight | smote | none
+
+logging:
+  save_model: true
+  save_logs: true
