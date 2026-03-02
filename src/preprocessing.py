@@ -6,10 +6,10 @@ from sklearn.pipeline import Pipeline
 def build_preprocessor(df):
 
     categorical_cols = df.select_dtypes(include=['object']).columns.tolist()
-    categorical_cols.remove("Attrition")
+    # categorical_cols.remove("Attrition")
 
     numerical_cols = df.select_dtypes(include=['int64','float64']).columns.tolist()
-    numerical_cols.remove("Attrition")
+    # numerical_cols.remove("Attrition")
 
     preprocessor = ColumnTransformer(
         transformers=[

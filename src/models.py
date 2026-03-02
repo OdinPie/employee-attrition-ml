@@ -1,7 +1,6 @@
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.svm import SVC
-import xgboost as xgb
 
 def get_model(config):
 
@@ -30,6 +29,7 @@ def get_model(config):
         )
 
     if model_type == "xgboost":
+        import xgboost as xgb
         return xgb.XGBClassifier(
             objective="binary:logistic",
             eval_metric="logloss",
