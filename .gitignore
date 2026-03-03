@@ -5,4 +5,7 @@ logs.csv
 *__pycache__
 og.py
 *-cwd
-*.txt
+*_cache
+nul
+model_comparison.py
+
