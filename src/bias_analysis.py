@@ -5,20 +5,7 @@ from sklearn.metrics import precision_score, recall_score, f1_score
 
 def analyze_demographic_fairness(y_true, y_pred, X_preprocessed, feature_names, 
                                    demographic_feature_patterns=None):
-    """
-    Analyze model fairness across demographic groups.
-
-    Args:
-        y_true: Ground truth labels
-        y_pred: Predictions
-        X_preprocessed: Preprocessed feature matrix
-        feature_names: Feature names from preprocessor
-        demographic_feature_patterns: Dict of patterns to identify demographic features
-            {'gender': 'cat__Gender', 'department': 'cat__Department'}
-
-    Returns:
-        Dictionary with fairness metrics per group
-    """
+    
     fairness_report = {}
 
     # Define demographic features if not provided

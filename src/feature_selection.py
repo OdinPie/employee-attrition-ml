@@ -3,14 +3,10 @@ import statsmodels.api as sm
 from statsmodels.stats.outliers_influence import variance_inflation_factor
 
 def add_constant(X):
-    """Add intercept column for statsmodels Logit"""
     return sm.add_constant(X, has_constant='add')
 
+# done to avoid single matrix error
 def drop_high_vif(X, thresh=30.0):
-    """
-    Drop features with VIF > thresh
-    Returns reduced X and list of kept column indices
-    """
     X_reduced = X.copy()
     keep_indices = list(range(X.shape[1]))
     dropped = True
@@ -70,29 +66,23 @@ def analyze_feature_importance(X_train, y_train, feature_names, output_file=None
         # Create detailed output
         if output_file:
             with open(output_file, "w") as f:
-                f.write("="*70 + "\n")
+                
                 f.write("FEATURE SIGNIFICANCE ANALYSIS (Statsmodels Logit on Training Data)\n")
-                f.write("="*70 + "\n\n")
                 f.write(f"Total Features: {len(feature_names)}\n")
                 f.write(f"Significant Features (p < 0.05): {len(significant_features)}\n\n")
 
                 f.write("Significant Features:\n")
-                f.write("-" * 70 + "\n")
                 for feat_name in significant_features:
                     idx = np.where(feature_names == feat_name)[0][0]
                     f.write(f"  {feat_name:50s} (p-value: {p_values[idx]:.6f})\n")
 
-                f.write("\n" + "-" * 70 + "\n")
                 f.write("All Features (sorted by p-value):\n")
-                f.write("-" * 70 + "\n")
                 sorted_indices = np.argsort(p_values)
                 for rank, idx in enumerate(sorted_indices, 1):
                     sig_marker = "***" if p_values[idx] < 0.05 else "   "
                     f.write(f"  {rank:3d}. {feature_names[idx]:50s} (p-value: {p_values[idx]:.6f}) {sig_marker}\n")
 
-                f.write("\n" + "-" * 70 + "\n")
                 f.write("Full Statsmodels Summary:\n")
-                f.write("-" * 70 + "\n")
                 f.write(result.summary().as_text())
 
         return {

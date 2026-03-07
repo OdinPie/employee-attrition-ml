@@ -4,19 +4,7 @@ from sklearn.metrics import confusion_matrix, classification_report
 
 
 def analyze_errors(y_true, y_pred, y_prob, feature_names=None, X=None):
-    """
-    Perform detailed error analysis.
-
-    Args:
-        y_true: Ground truth labels
-        y_pred: Predicted labels
-        y_prob: Prediction probabilities
-        feature_names: Feature names (optional)
-        X: Feature data (optional)
-
-    Returns:
-        Dictionary with error metrics and analysis
-    """
+    
     cm = confusion_matrix(y_true, y_pred)
     tn, fp, fn, tp = cm.ravel()
 

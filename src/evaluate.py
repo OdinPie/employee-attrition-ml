@@ -17,7 +17,6 @@ from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_sc
 from src.error_analysis import analyze_errors, print_error_analysis
 from src.bias_analysis import analyze_demographic_fairness
 from src.feature_ablation import ablate_features, print_ablation_results
-from src.hyperparameter_tuning import print_hyperparameter_summary
 from src.feature_selection import analyze_feature_importance
 
 
@@ -124,9 +123,6 @@ def evaluate_model(pipeline, x_test, y_test, x_train, y_train, feature_names,
                         f.write(f"{feat}: AUC drop = {impact['auc_drop']:.4f}\n")
     except Exception as e:
         print(f"\nSkipping feature ablation (error: {type(e).__name__})")
-
-    # Hyperparameter Documentation
-    print_hyperparameter_summary(config["model"]["type"])
 
     # Save analysis reports
     if config["logging"]["save_logs"]:
