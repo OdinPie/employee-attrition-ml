@@ -56,8 +56,13 @@ If your file lives elsewhere or has a different name, update `data.path` in `con
 
 #### Dataset characteristics
 
-- **Class distribution**: As visualized in `images/bias.png`, the target variable (`Attrition`) is imbalanced, with **No ≈ 83.88%** and **Yes ≈ 16.12%** of samples. This imbalance is explicitly handled via the `imbalance.method` setting in `configs/config.yaml`.
-- **Outliers**: A boxplot in `images/outliers.png` highlights several apparent outliers. On closer inspection these points reflect meaningful variation in the HR dataset rather than data errors, so **no automatic outlier removal was applied** and all observations were retained for modeling.
+- **Class distribution**: The target variable (`Attrition`) is imbalanced, with **No ≈ 83.88%** and **Yes ≈ 16.12%** of samples (see chart below). This imbalance is explicitly handled via the `imbalance.method` setting in `configs/config.yaml`.
+
+<img src="images/bias.png" alt="Attrition class distribution (No vs Yes)" width="450">
+
+- **Outliers**: A boxplot (below) highlights several apparent outliers. On closer inspection these points reflect meaningful variation in the HR dataset rather than data errors, so **no automatic outlier removal was applied** and all observations were retained for modeling.
+
+<img src="images/outliers.png" alt="Boxplot of key numeric variables with apparent outliers" width="450">
 
 ### Usage
 
