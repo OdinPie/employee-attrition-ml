@@ -106,7 +106,7 @@ def evaluate_model(pipeline, x_test, y_test, x_train, y_train, feature_names,
     try:
         if importance and len(importance['significant_features']) > 0:
             ablation = ablate_features(
-                pipeline,
+                pipeline.named_steps['model'],
                 X_test_preprocessed,
                 y_test,
                 importance['significant_features'],
